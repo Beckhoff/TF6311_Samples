@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+<TcPlcObject Version="1.1.0.1">
   <POU Name="TcpClient" Id="{ead07a82-1408-4579-8dce-ebcaeca24a86}" SpecialFunc="None">
     <Declaration><![CDATA[{attribute 'c++_compatible'}
 FUNCTION_BLOCK TcpClient IMPLEMENTS ITcIoTcpProtocolRecv
@@ -90,10 +90,10 @@ END_IF
 
 
 //generate adress
-tcpServerAdr.ipadr[0] := 162; //beckhoff.com 
-tcpServerAdr.ipadr[1] := 122; 
-tcpServerAdr.ipadr[2] := 247;
-tcpServerAdr.ipadr[3] := 54;
+tcpServerAdr.ipadr[0] := 2; //192.168.1.2
+tcpServerAdr.ipadr[1] := 1; 
+tcpServerAdr.ipadr[2] := 168;
+tcpServerAdr.ipadr[3] := 192;
 ]]></ST>
       </Implementation>
     </Method>
@@ -216,40 +216,5 @@ METHOD TcRelease : UDINT
         <ST><![CDATA[]]></ST>
       </Implementation>
     </Method>
-    <LineIds Name="TcpClient">
-      <LineId Id="3" Count="18" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.FB_exit">
-      <LineId Id="3" Count="8" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.FB_init">
-      <LineId Id="3" Count="13" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.FB_reinit">
-      <LineId Id="3" Count="1" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.ReceiveData">
-      <LineId Id="3" Count="2" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.ReceiveEvent">
-      <LineId Id="3" Count="3" />
-      <LineId Id="40" Count="2" />
-      <LineId Id="7" Count="19" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.TcAddRef">
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.TcQueryInterface">
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="TcpClient.TcRelease">
-      <LineId Id="2" Count="0" />
-    </LineIds>
   </POU>
 </TcPlcObject>

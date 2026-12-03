@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.46">
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.28">
 	<DataTypes>
 		<DataType>
 			<Name GUID="{7CECC506-F55F-4594-B611-972D650865D2}" TcBaseType="true">TCPIP_EVENT</Name>
@@ -172,6 +172,15 @@
 				<BitSize>48</BitSize>
 				<BitOffs>0</BitOffs>
 			</SubItem>
+			<Format Name="MAC" Preview="00-00-00-00-00-00">
+				<Printf>%02X-%02X-%02X-%02X-%02X-%02X</Printf>
+				<Parameter>.b[0]</Parameter>
+				<Parameter>.b[1]</Parameter>
+				<Parameter>.b[2]</Parameter>
+				<Parameter>.b[3]</Parameter>
+				<Parameter>.b[4]</Parameter>
+				<Parameter>.b[5]</Parameter>
+			</Format>
 			<Hides>
 				<Hide GUID="{F45D8924-F151-4141-9296-7C8BB697BD07}"/>
 			</Hides>
@@ -708,10 +717,10 @@
 			</Tasks>
 		</System>
 		<Cpp>
-			<Project GUID="{7784201A-12C7-488F-A15F-5C78583A7581}" Name="TcpClient" PrjFilePath="TcpClient\TcpClient.vcxproj" TmcFilePath="TcpClient\TcpClient.tmc">
+			<Project GUID="{7784201A-12C7-488F-A15F-5C78583A7581}" Name="TcpClient" PrjFilePath="C:\Users\HenningM\Documents\VSCode\TF6311Samples\S01-IpStackTcpClient\S01-TcpClient\TcpClient\TcpClient.vcxproj">
 				<Instance Id="#x01010020" ClassFactoryId="C++ Module Vendor|TcpClient|0.0.0.1">
 					<Name>TcpClient_Obj1 (CTcpClient)</Name>
-					<TmcDesc GUID="{702E3ADB-35D4-45E8-AFDF-B1CEF7B47510}">
+					<TmcDesc GUID="{702E3ADB-35D4-45E8-AFDF-B1CEF7B47510}" ClassFactoryId="C++ Module Vendor|TcpClient|0.0.0.1">
 						<Name>CTcpClient</Name>
 						<CLSID ClassFactory="TcpClient">{702E3ADB-35D4-45E8-AFDF-B1CEF7B47510}</CLSID>
 						<Licenses>
@@ -795,7 +804,7 @@
 							</Value>
 							<Value>
 								<Name>TcpServerIpAddress</Name>
-								<Value>922188450</Value>
+								<Value>16843009</Value>
 							</Value>
 							<Value>
 								<Name>TcpServerPort</Name>
@@ -832,6 +841,9 @@
 					<TmcDesc GUID="{080D0399-6A65-408D-80E1-18D8F699496A}">
 						<Name>TCP/UDP RT</Name>
 						<CLSID ClassFactory="TCIOETH">{03010070-0000-0000-F000-000000000064}</CLSID>
+						<Info>
+							<ImageData>424de6000000000000007600000028000000100000000e000000010004000000000070000000000000000000000000000000000000000000000000008000008000000080800080000000800080008080000080808000c0c0c0000000ff0000ff000000ffff00ff000000ff00ff00ffff0000ffffff00ffffffffffffffffff788833338887ffff78883bb38887ffffffff3bb3ffffffffffff8778fffffffffffffffffffffffffffffffff999ffff78f78fffffffffff78f78ffff999ffff78f7888fffffffff78f78f78f999ffff78f78f78ffffffff78f7888ff999ffffffffffffffffff</ImageData>
+						</Info>
 						<Licenses>
 							<License>
 								<LicenseId>{081AC839-28D0-49CA-9792-72680E1F3249}</LicenseId>
@@ -1128,102 +1140,6 @@
 							<Value>
 								<Name>TcpRoundTripTime</Name>
 								<Value>3000</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.ip.nSendCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.ip.nSendFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.ip.nRecvCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.ip.nRecvFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpRequest.nSendCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpRequest.nSendFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpRequest.nRecvCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpRequest.nRecvFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpReply.nSendCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpReply.nSendFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpReply.nRecvCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.arpReply.nRecvFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingRequest.nSendCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingRequest.nSendFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingRequest.nRecvCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingRequest.nRecvFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingReply.nSendCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingReply.nSendFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingReply.nRecvCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.pingReply.nRecvFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.nLinkStatusChangedCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.nAllocFailCnt</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.nArpTimeoutFrames</Name>
-								<Value>0</Value>
-							</Value>
-							<Value>
-								<Name>IpStackDiagnosis.nDroppedFrames</Name>
-								<Value>0</Value>
 							</Value>
 						</ParameterValues>
 						<InterfacePointerValues>
